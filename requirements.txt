@@ -1,0 +1,8 @@
+Flask
+opencv-python
+numpy
+torch
+torchvision
+realesrgan
+basicsr
+Pillow

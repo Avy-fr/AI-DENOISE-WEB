@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Image Denoiser</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='bckg.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 900px;
+            padding: 50px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+
+            border-radius: 20px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+
+            text-align: center;
+            color: white;
+
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="file"] {
+            width: 260px;
+            padding: 12px;
+            margin: 10px 0;
+
+            border-radius: 10px;
+            border: none;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .buttons button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+
+            transition: 0.3s;
+        }
+
+        .buttons button:hover {
+            background: white;
+            color: black;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .image-box {
+            width: 400px;
+            position: relative;
+        }
+
+        .images img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .images img:hover {
+            transform: scale(1.04);
+        }
+
+        .label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .download-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .download-icon:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .download-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .download-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+
+            text-decoration: none;
+            transition: all 0.3s ease;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .img-wrapper:hover .download-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .download-icon:hover {
+            transform: scale(1.1);
+            background: white;
+            opacity: 1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Image Denoiser</h1>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+
+        <input type="file" name="file">
+
+        <input type="hidden" name="filename" value="{{ filename }}">
+
+        <div class="buttons">
+            <button name="method" value="gaussian">Gaussian</button>
+            <button name="method" value="opencv">OpenCV</button>
+            <button name="method" value="deep">AI</button>
+        </div>
+
+    </form>
+
+    {% if filename and denoised %}
+    <div class="images">
+
+        <!-- ORIGINAL -->
+        <div class="image-box">
+            <div class="label">Original</div>
+            <img src="{{ url_for('static', filename='uploads/' + filename) }}">
+        </div>
+
+        <!-- DENOISED -->
+        <div class="image-box">
+            <div class="label">
+                {% if method == "deep" %}
+                AI
+                {% else %}
+                {{ method | capitalize }}
+                {% endif %}
+            </div>
+
+            <div class="img-wrapper">
+                <img src="{{ url_for('static', filename='uploads/' + denoised) }}">
+
+                <a href="{{ url_for('static', filename='uploads/' + denoised) }}" download class="download-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+                        <path d="M12 3v12"/>
+                        <path d="M7 10l5 5 5-5"/>
+                        <path d="M5 21h14"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

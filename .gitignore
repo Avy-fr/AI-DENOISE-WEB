@@ -1,0 +1,28 @@
+# IntelliJ files
+.idea/
+*.iml
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and log files
+.env
+*.log
+
+# User-uploaded and generated images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Large AI model weights
+models/realesrgan/*.pth
+weights/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
